@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0e1212" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23d4f352'/%3E%3Cpath d='M9 7h22v14l-8 12H9z' fill='%23111616'/%3E%3C/svg%3E" />
+    <meta name="description" content="Rallyline — a 3D rally time trial." />
+    <title>RALLYLINE — Time Trial</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div class="vignette"></div>
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rallyline home"><span class="brand-mark">R</span><span>RALLY<span class="brand-light">LINE</span></span></a>
+        <div class="top-meta"><span class="live-dot"></span><span>TIME ATTACK</span><i></i><span>SEASON 04</span></div>
+        <button class="sound-btn" id="soundBtn" aria-label="Toggle sound"><span class="sound-icon">♫</span><span>SOUND <b id="soundState">ON</b></span></button>
+      </header>
+
+      <main>
+        <section class="garage-screen" id="garageScreen">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>01</span> / THE OPEN ROAD</div>
+            <h1>FIND YOUR<br /><em>FAST.</em></h1>
+            <p class="intro">Three stages. One clock. Nothing between you and the finish line.</p>
+          </div>
+          <div class="garage-panel">
+            <div class="panel-heading"><div><div class="eyebrow">DRIVER'S SEAT</div><h2>BUILD YOUR RUN</h2></div><span class="panel-step">01 — 03</span></div>
+            <div class="selector-label"><span>01</span> SELECT YOUR MACHINE</div>
+            <div class="car-options" id="carOptions"></div>
+            <div class="selector-label stage-label"><span>02</span> PICK A STAGE</div>
+            <div class="stage-options" id="stageOptions"></div>
+            <div class="run-footer"><div class="record-block"><span>YOUR BEST</span><strong id="garageBest">— — : — — . — —</strong></div><button class="start-btn" id="startBtn"><span>START STAGE</span><b>↗</b></button></div>
+            <div class="control-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span class="hint-text">OR ARROW KEYS TO DRIVE</span></div>
+          </div>
+          <div class="hero-foot"><span>NO ASSISTS. NO EXCUSES.</span><span>© RALLYLINE MOTORSPORT</span></div>
+        </section>
+
+        <section class="race-hud hidden" id="raceHud">
+          <div class="race-left"><div class="eyebrow" id="raceStageTag">STAGE 01 / GRAVEL</div><div class="race-stage-name" id="raceStageName">Cinder Pass</div><div class="checkpoint-track"><div class="checkpoint-line"><div class="checkpoint-fill" id="checkpointFill"></div></div><div class="checkpoint-label"><span id="checkpointText">START</span><span id="distanceText">0.0 KM</span></div></div></div>
+          <div class="timer-wrap"><span class="timer-label">STAGE TIME</span><div class="timer" id="timer">00:00.00</div><div class="split" id="split">READY WHEN YOU ARE</div></div>
+          <div class="race-right"><div class="speed-readout"><strong id="speed">000</strong><span>KM/H</span></div><div class="gear-readout"><span id="gear">N</span><small>GEAR</small></div><button id="pauseBtn" class="pause-btn" aria-label="Pause">Ⅱ</button></div>
+          <div class="race-bottom"><span class="surface-indicator"><i id="surfaceDot"></i><span id="surfaceName">GRAVEL</span></span><span class="race-hint"><b>ESC</b> PAUSE <span>·</span> <b>R</b> RESTART</span></div>
+        </section>
+
+        <section class="result-screen hidden" id="resultScreen">
+          <div class="result-card"><div class="eyebrow" id="resultTag">STAGE COMPLETE</div><h2 id="resultTitle">CLEAN RUN.</h2><p id="resultStage">Cinder Pass · Gravel</p><div class="result-time-label">YOUR TIME</div><div class="result-time" id="resultTime">00:00.00</div><div class="result-record" id="recordBadge">NEW PERSONAL BEST</div><div class="result-split"><span>STAGE RECORD</span><strong id="resultBest">— — : — — . — —</strong></div><button class="result-primary" id="retryBtn">RUN IT BACK <b>↗</b></button><button class="result-secondary" id="garageBtn">BACK TO GARAGE</button></div>
+        </section>
+
+        <section class="pause-screen hidden" id="pauseScreen"><div class="pause-card"><div class="eyebrow">TAKE A BREATHER</div><h2>RACE PAUSED</h2><p>Your clock is stopped. The road isn't going anywhere.</p><button id="resumeBtn" class="start-btn"><span>BACK TO IT</span><b>↗</b></button><button id="quitBtn" class="result-secondary">ABANDON RUN</button></div></section>
+
+        <div class="countdown hidden" id="countdown">3</div>
+        <div class="mobile-controls" id="mobileControls"><button data-control="left" aria-label="Steer left">‹</button><div><button data-control="brake" aria-label="Brake">−</button><button data-control="gas" aria-label="Accelerate">+</button></div><button data-control="right" aria-label="Steer right">›</button></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
